@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garuda vs Samudra — 5-a-side football</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #08130c;
+    height: 100%;
+    font-family: "Times New Roman", Times, serif;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  canvas {
+    display: block;
+    width: min(1280px, 96vw);
+    height: auto;
+    background: #123f26;
+    border-radius: 6px;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6);
+    cursor: crosshair;
+  }
+  .hint {
+    color: #9db8a4;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+    text-align: center;
+  }
+  .hint b { color: #e8f2ea; }
+</style>
+</head>
+<body>
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div class="hint"><b>WASD / arrows</b> move &nbsp;·&nbsp; <b>mouse</b> aim &nbsp;·&nbsp; <b>click</b> pass &nbsp;·&nbsp; <b>hold + release</b> shoot &nbsp;·&nbsp; <b>Shift / Space</b> sprint &nbsp;·&nbsp; <b>P</b> pause &nbsp;·&nbsp; <b>R</b> rematch</div>
+  <script>
+    // ?bare=1 hides the hint bar and shows the bare game canvas, so a
+    // screenshot is exactly the game at 1280x720.
+    if (new URLSearchParams(location.search).has('bare')) {
+      document.querySelector('.hint').style.display = 'none';
+      document.body.style.justifyContent = 'center';
+      document.getElementById('game').style.width = '1280px';
+    }
+  </script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
